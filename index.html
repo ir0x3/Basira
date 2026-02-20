@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة بصيرة | للمراجع والوسائط</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="logo"><i class="fas fa-universal-access"></i> بصيرة</div>
+        <nav>
+            <a onclick="showSection('home')" class="nav-link active"><i class="fas fa-th-large"></i> الرئيسية</a>
+            <a onclick="showSection('podcast')" class="nav-link"><i class="fas fa-microphone"></i> البودكاست</a>
+            <a onclick="showSection('files')" class="nav-link"><i class="fas fa-file-pdf"></i> الملفات</a>
+            <a onclick="showSection('videos')" class="nav-link"><i class="fas fa-video"></i> الفيديوهات</a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <header class="top-bar">
+            <div class="user-info">لوحة التحكم التعليمية الشاملة</div>
+            <button class="add-btn" onclick="toggleModal()">+ إضافة محتوى</button>
+        </header>
+
+        <section id="home" class="content-section">
+            <h2>المحتوى العام</h2>
+            <div class="cards-grid" id="mainGrid"></div>
+        </section>
+
+        <section id="podcast" class="content-section" style="display:none;">
+            <h2>المكتبة الصوتية</h2>
+            <div class="cards-grid" id="podcastGrid"></div>
+        </section>
+
+        <section id="files" class="content-section" style="display:none;">
+            <h2>المستندات</h2>
+            <div class="cards-grid" id="filesGrid"></div>
+        </section>
+
+        <section id="videos" class="content-section" style="display:none;">
+            <h2>معرض الفيديوهات</h2>
+            <div class="cards-grid" id="videoGrid"></div>
+        </section>
+    </main>
+
+    <div id="uploadModal" class="modal">
+        <div class="modal-content">
+            <h3>نشر محتوى جديد</h3>
+            <form id="uploadForm">
+                <input type="text" id="title" class="input-style" placeholder="عنوان المحتوى" required>
+                <select id="type" class="input-style" onchange="handleUI()">
+                    <option value="audio">بودكاست (صوت)</option>
+                    <option value="file">ملف (PDF)</option>
+                    <option value="video">فيديو (رفع مباشر)</option>
+                    <option value="youtube">يوتيوب</option>
+                </select>
+                <div id="fileArea">
+                    <input type="file" id="fileInput" class="input-style">
+                </div>
+                <div id="urlArea" style="display:none;">
+                    <input type="text" id="urlInput" class="input-style" placeholder="رابط اليوتيوب هنا">
+                </div>
+                <button type="submit" class="save-btn">حفظ ونشر</button>
+                <button type="button" onclick="toggleModal()" class="cancel-btn">إلغاء</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
